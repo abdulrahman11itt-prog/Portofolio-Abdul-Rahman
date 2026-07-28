@@ -109,7 +109,7 @@ const ProjectDetails = () => {
         ...selectedProject,
         Features: selectedProject.Features || [],
         TechStack: selectedProject.TechStack || [],
-        Github: selectedProject.Github || 'https://github.com/farhangmg141',
+        Github: selectedProject.Github || 'https://github.com/abdulrahman11itt-prog',
       };
       setProject(enhancedProject);
     }

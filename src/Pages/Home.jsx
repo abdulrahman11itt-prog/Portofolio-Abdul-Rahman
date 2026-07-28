@@ -25,14 +25,14 @@ const MainTitle = memo(() => (
       <span className="relative inline-block">
         <span className="absolute -inset-2 bg-gradient-to-r from-[#6366f1] to-[#a855f7] blur-2xl opacity-20"></span>
         <span className="relative bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-          Fullstack
+          Digital Growth
         </span>
       </span>
       <br />
       <span className="relative inline-block mt-2">
         <span className="absolute -inset-2 bg-gradient-to-r from-[#6366f1] to-[#a855f7] blur-2xl opacity-20"></span>
         <span className="relative bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">
-          Developer
+          Agency
         </span>
       </span>
     </h1>
@@ -77,12 +77,12 @@ const SocialLink = memo(({ icon: Icon, link }) => (
 const TYPING_SPEED = 100;
 const ERASING_SPEED = 50;
 const PAUSE_DURATION = 2000;
-const WORDS = ["Mahasiswa Sistem Informasi", "Politeknik Caltex Riau"];
+const WORDS = ["Mahasiswa Bisnis Digital", "Universitas Muhammadiyah Riau"];
 const TECH_STACK = ["React", "Javascript", "Php", "Html", "Css"];
 const SOCIAL_LINKS = [
-  { icon: Github, link: "https://github.com/farhangmg141" },
-  { icon: Linkedin, link: "https://www.linkedin.com/in/fathurrahman/" },
-  { icon: Instagram, link: "https://www.instagram.com/fathurrahman/" }
+  { icon: Github, link: "https://github.com/abdulrahman11itt-prog" },
+  { icon: Linkedin, link: "https://www.linkedin.com/in/abdulrahman/" },
+  { icon: Instagram, link: "https://www.instagram.com/Abd_rhmn1346/" }
 ];
 
 const Home = () => {
@@ -183,7 +183,7 @@ const Home = () => {
                 <p className="text-base md:text-lg text-gray-400 max-w-xl leading-relaxed font-light"
                   data-aos="fade-up"
                   data-aos-delay="1000">
-                  Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.
+                  Membantu UMKM, bisnis lokal, dan personal brand membangun website profesional serta mengelola media sosial untuk meningkatkan kepercayaan, engagement, dan penjualan.
                 </p>
 
                 {/* Tech Stack */}

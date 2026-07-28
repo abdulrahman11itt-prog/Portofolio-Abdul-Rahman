@@ -2,7 +2,7 @@
 
 Hello everyone! 👋
 
-Let me introduce myself, I'm **Fathur Rahman**. On this occasion, I'd like to share the portfolio website project that I've developed.
+Let me introduce myself, I'm **Abdul Rahman**. On this occasion, I'd like to share the portfolio website project that I've developed.
 
 ## 🚀 Live Demo
 
@@ -177,7 +177,7 @@ VALUES ('REPLACE_WITH_YOUR_CERTIFICATE_IMAGE_URL.png');
 
 -- Insert one example comment
 INSERT INTO public.portfolio_comments (content, user_name) 
-VALUES ('Created By Fathur Rahman', 'farhangmg141');
+VALUES ('Created By Abdul Rahman', 'abdulrahman11itt-prog');
 
 ```
 
@@ -237,10 +237,10 @@ We would appreciate it if you decide to use this project. Please include proper 
 
 If you have any questions or need help with the setup, feel free to reach out\!
 
-**Fathur Rahman**
+**Abdul Rahman**
 
   - Website: [https://www.fathur14.com/](https://www.fathur14.com/)
-  - GitHub: [farhangmg141](https://github.com/farhangmg141)
+  - GitHub: [abdulrahman11itt-prog](https://github.com/abdulrahman11itt-prog)
 
 -----
 

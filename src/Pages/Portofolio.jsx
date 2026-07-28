@@ -12,7 +12,7 @@ import TechStackIcon from "../components/TechStackIcon";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Certificate from "../components/Certificate";
-import { Code, Award, Boxes, ExternalLink } from "lucide-react";
+import { Code, Award, Boxes, ExternalLink, Trophy, Medal, Star, Crown, BookOpen } from "lucide-react";
 
 const ToggleButton = ({ onClick, isShowingMore }) => (
   <button
@@ -83,10 +83,69 @@ const techStacks = [
   { icon: "SweetAlert.svg", language: "SweetAlert2" },
 ];
 
+const defaultCertificates = [
+  { id: 1, Img: "https://images.unsplash.com/photo-1589330694653-ded6df03f754?w=800&fit=crop" },
+  { id: 2, Img: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&fit=crop" },
+  { id: 3, Img: "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=800&fit=crop" },
+  { id: 4, Img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&fit=crop" },
+  { id: 5, Img: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&fit=crop" },
+];
+
+const achievements = [
+  {
+    id: 1,
+    title: "Winner Duta Universitas Muhammadiyah Riau 2025",
+    category: "Penghargaan Utama",
+    issuer: "Universitas Muhammadiyah Riau",
+    year: "2025",
+    description: "Terpilih sebagai Winner Duta Kampus UMRI 2025 pada Grand Final Pemilihan Duta Universitas Muhammadiyah Riau 2025 untuk mewakili universitas dalam branding, komunikasi publik, kepemimpinan mahasiswa, dan promosi citra positif kampus.",
+    image: "/duta_umri_2025.jpg",
+    imageCaption: "Winner Grand Final Duta UMRI 2025",
+    icon: Crown,
+    badgeColor: "from-[#a855f7] to-[#ec4899]",
+    borderColor: "border-purple-500/30",
+  },
+  {
+    id: 2,
+    title: "Juara 1 Digital Marketing & Business Strategy",
+    category: "Kompetisi Bisnis",
+    issuer: "Kompetisi Mahasiswa Tingkat Regional",
+    year: "2024",
+    description: "Meraih Juara Pertama dalam perancangan strategi digital marketing terpadu untuk akselerasi pertumbuhan bisnis UMKM lokal secara berkesinambungan.",
+    icon: Trophy,
+    badgeColor: "from-[#6366f1] to-[#a855f7]",
+    borderColor: "border-indigo-500/30",
+  },
+  {
+    id: 3,
+    title: "Finalis Web Development & Social Media Growth",
+    category: "Teknologi & Digital",
+    issuer: "National Business & Tech Challenge",
+    year: "2024",
+    description: "Penghargaan atas inovasi perancangan website profesional interaktif yang terintegrasi dengan strategi optimasi media sosial untuk meningkatkan keterlibatan audiens.",
+    icon: Medal,
+    badgeColor: "from-[#3b82f6] to-[#6366f1]",
+    borderColor: "border-blue-500/30",
+  },
+  {
+    id: 4,
+    title: "Hafidz 30 Juz Al-Qur'an 39 Hari",
+    category: "Keagamaan & Penghafal Al-Qur'an",
+    issuer: "Dauroh Tahfidz Al-Qur'an",
+    year: "Peserta Terbaik",
+    description: "Meraih penghargaan Peserta Terbaik peraih hafalan Al-Qur'an 30 Juz mutqin dalam program intensif Dauroh Tahfidz Al-Qur'an selama 39 hari.",
+    image: "/hafidz_30_juz.jpg",
+    imageCaption: "Peserta Terbaik Peraih 30 Juz",
+    icon: BookOpen,
+    badgeColor: "from-[#10b981] to-[#059669]",
+    borderColor: "border-emerald-500/30",
+  }
+];
+
 export default function FullWidthTabs() {
   const theme = useTheme();
   const [value, setValue] = useState(0);
-  const [certificates, setCertificates] = useState([]);
+  const [certificates, setCertificates] = useState(defaultCertificates);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllCertificates, setShowAllCertificates] = useState(false);
   const isMobile = window.innerWidth < 768;
@@ -96,11 +155,11 @@ export default function FullWidthTabs() {
   const allProjects = [
     {
       id: 1,
-      title: "Sistem Catering Management",
-      description: "Aplikasi manajemen catering berbasis CodeIgniter dengan fitur pemesanan online, sistem pembayaran terintegrasi, tracking order real-time, dan dashboard analitik untuk monitoring bisnis.",
-      image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&h=300&fit=crop",
-      link: "https://github.com/yourusername/catering",
-      tags: ["CodeIgniter", "PHP", "MySQL"],
+      title: "Website Portofolio Anggota DPRD",
+      description: "Website profil dan portofolio interaktif untuk anggota DPRD dengan fitur rekam jejak aspirasi masyarakat, publikasi kegiatan publik, galeri kerja, serta media komunikasi konstituen.",
+      image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=500&h=300&fit=crop",
+      link: "https://github.com/abdulrahman11itt-prog/WEB-PORTOFOLIO-ANGGOTA-DPRD",
+      tags: ["React", "Tailwind CSS", "JavaScript"],
       year: "2024"
     },
     {
@@ -179,9 +238,14 @@ export default function FullWidthTabs() {
       if (certificateData.length > 0) {
         setCertificates(certificateData);
         localStorage.setItem("certificates", JSON.stringify(certificateData));
+      } else {
+        setCertificates(defaultCertificates);
+        localStorage.setItem("certificates", JSON.stringify(defaultCertificates));
       }
     } catch (error) {
       console.error("Error fetching data from Supabase:", error.message);
+      setCertificates(defaultCertificates);
+      localStorage.setItem("certificates", JSON.stringify(defaultCertificates));
     }
   }, []);
 
@@ -190,10 +254,21 @@ export default function FullWidthTabs() {
     
     if (cachedCertificates) {
       try {
-        setCertificates(JSON.parse(cachedCertificates));
+        const parsed = JSON.parse(cachedCertificates);
+        if (parsed.length > 0) {
+          setCertificates(parsed);
+        } else {
+          setCertificates(defaultCertificates);
+          localStorage.setItem("certificates", JSON.stringify(defaultCertificates));
+        }
       } catch (e) {
         console.error("Error parsing cached certificates:", e);
+        setCertificates(defaultCertificates);
+        localStorage.setItem("certificates", JSON.stringify(defaultCertificates));
       }
+    } else {
+      setCertificates(defaultCertificates);
+      localStorage.setItem("certificates", JSON.stringify(defaultCertificates));
     }
     
     fetchData();
@@ -303,9 +378,14 @@ export default function FullWidthTabs() {
               {...a11yProps(1)}
             />
             <Tab
+              icon={<Trophy className="mb-2 w-5 h-5 transition-all duration-300" />}
+              label="Prestasi"
+              {...a11yProps(2)}
+            />
+            <Tab
               icon={<Boxes className="mb-2 w-5 h-5 transition-all duration-300" />}
               label="Tech Stack"
-              {...a11yProps(2)}
+              {...a11yProps(3)}
             />
           </Tabs>
         </AppBar>
@@ -430,6 +510,73 @@ export default function FullWidthTabs() {
           </TabPanel>
 
           <TabPanel value={value} index={2} dir={theme.direction}>
+            <div className="container mx-auto pb-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {achievements.map((item, index) => {
+                  const IconComponent = item.icon;
+                  return (
+                    <div
+                      key={item.id}
+                      data-aos={index % 2 === 0 ? "fade-up-right" : "fade-up-left"}
+                      data-aos-duration="1000"
+                      className="group relative"
+                    >
+                      <div className={`relative h-full bg-slate-900/80 backdrop-blur-xl rounded-2xl p-6 border ${item.borderColor} hover:border-purple-500/50 transition-all duration-500 shadow-xl hover:shadow-purple-500/20 transform hover:-translate-y-1.5 flex flex-col justify-between`}>
+                        <div className="flex items-start justify-between gap-4 mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.badgeColor} flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
+                              <IconComponent className="w-6 h-6 text-white" />
+                            </div>
+                            <div>
+                              <span className="text-xs font-semibold uppercase tracking-wider text-purple-400">
+                                {item.category}
+                              </span>
+                              <h3 className="text-lg font-bold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-300 group-hover:to-indigo-300 transition-colors">
+                                {item.title}
+                              </h3>
+                            </div>
+                          </div>
+                          <span className="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full border border-white/10 text-xs font-medium text-slate-300 whitespace-nowrap">
+                            {item.year}
+                          </span>
+                        </div>
+
+                        {item.image && (
+                          <div className="relative w-full h-[450px] sm:h-[520px] mb-4 rounded-xl overflow-hidden border border-white/15 bg-slate-950/90 flex items-center justify-center group-hover:border-emerald-500/50 transition-all shadow-2xl p-2">
+                            <img 
+                              src={item.image} 
+                              alt={item.title} 
+                              className="w-full h-full object-contain rounded-lg group-hover:scale-[1.02] transition-transform duration-700" 
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none"></div>
+                            <div className="absolute bottom-4 left-4 px-3 py-1.5 bg-black/85 backdrop-blur-md rounded-lg border border-white/20 z-10">
+                              <span className="text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
+                                <Crown className="w-3.5 h-3.5 text-amber-400" />
+                                {item.imageCaption || "Dokumentasi Prestasi"}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+
+                        <p className="text-slate-300 text-sm leading-relaxed mb-4">
+                          {item.description}
+                        </p>
+
+                        <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-slate-400">
+                          <span className="flex items-center gap-1.5 font-medium text-slate-300">
+                            <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                            {item.issuer}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </TabPanel>
+
+          <TabPanel value={value} index={3} dir={theme.direction}>
             <div className="container mx-auto flex justify-center items-center overflow-hidden pb-[5%]">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 gap-5">
                 {techStacks.map((stack, index) => (

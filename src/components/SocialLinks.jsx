@@ -15,7 +15,7 @@ const socialLinks = [
     displayName: "Let's Connect",
     subText: "on LinkedIn",
     icon: Linkedin,
-    url: "https://www.linkedin.com/in/fathurrahman/",
+    url: "https://www.linkedin.com/in/abdulrahman/",
     color: "#0A66C2",
     gradient: "from-[#0A66C2] to-[#0077B5]",
     isPrimary: true,
@@ -23,34 +23,34 @@ const socialLinks = [
   {
     name: "Instagram",
     displayName: "Instagram",
-    subText: "@fathurrahman",
+    subText: "@Abd_rhmn1346",
     icon: Instagram,
-    url: "https://www.instagram.com/fathurrahman/",
+    url: "https://www.instagram.com/Abd_rhmn1346/",
     color: "#E4405F",
     gradient: "from-[#833AB4] via-[#E4405F] to-[#FCAF45]",
   },
   {
     name: "YouTube",
     displayName: "Youtube",
-    subText: "@fathurrahman",
+    subText: "@AbdulRahman-q4v5s",
     icon: Youtube,
-    url: "https://www.youtube.com/@fathurrahman",
+    url: "https://www.youtube.com/@AbdulRahman-q4v5s",
     color: "#FF0000",
     gradient: "from-[#FF0000] to-[#CC0000]",
   },
   {
     name: "GitHub",
     displayName: "Github",
-    subText: "@farhangmg141",
+    subText: "@abdulrahman11itt-prog",
     icon: Github,
-    url: "https://github.com/farhangmg141",
+    url: "https://github.com/abdulrahman11itt-prog",
     color: "#ffffff",
     gradient: "from-[#333] to-[#24292e]",
   },
   {
     name: "TikTok",
     displayName: "Tiktok",
-    subText: "@fathurrahman",
+    subText: "@emann409",
     icon: () => (
       <svg
         width="24px"
@@ -88,7 +88,7 @@ const socialLinks = [
         </g>
       </svg>
     ),
-    url: "https://tiktok.com/@fathurrahman",
+    url: "https://www.tiktok.com/@emann409",
     color: "black",
     gradient: "from-[#000000] via-[#25F4EE] to-[#FE2C55]",
   },

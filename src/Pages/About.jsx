@@ -1,5 +1,5 @@
 import { useEffect, memo, useMemo, useState } from "react"
-import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, GraduationCap } from "lucide-react"
+import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, GraduationCap, Crown } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -52,7 +52,7 @@ const ProfileImage = memo(() => (
           <img
             src="/saya.jpeg"
             alt="Profile"
-            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
+            className="w-full h-full object-cover object-[center_15%] transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
             loading="lazy"
           />
 
@@ -136,8 +136,8 @@ const EducationCard = memo(() => (
       </div>
       
       <div className="flex-1">
-        <h3 className="text-xl font-bold text-white mb-1">Politeknik Caltex Riau</h3>
-        <p className="text-[#a855f7] font-semibold mb-2">Sistem Informasi</p>
+        <h3 className="text-xl font-bold text-white mb-1">Universitas Muhammadiyah Riau</h3>
+        <p className="text-[#a855f7] font-semibold mb-2">Bisnis Digital</p>
         <p className="text-gray-400 text-sm leading-relaxed">
           Fokus pada pengembangan web modern dengan teknologi terkini
         </p>
@@ -161,7 +161,7 @@ const AboutPage = () => {
 
     return {
       totalProjects: storedProjects.length,
-      totalCertificates: storedCertificates.length,
+      totalCertificates: storedCertificates.length > 0 ? storedCertificates.length : 5,
       YearExperience: experience
     };
   }, []);
@@ -248,7 +248,7 @@ const AboutPage = () => {
                   data-aos="fade-right"
                   data-aos-duration="1300"
                 >
-                  Fathur Rahman
+                  Abdul Rahman
                 </span>
               </h2>
               
@@ -258,7 +258,7 @@ const AboutPage = () => {
                 data-aos-duration="1400"
               >
                 <div className="h-1 w-12 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-full"></div>
-                <span className="text-gray-400 text-sm uppercase tracking-wider">Web Developer</span>
+                <span className="text-gray-400 text-sm uppercase tracking-wider">Digital Growth Agency</span>
               </div>
             </div>
             
@@ -267,10 +267,31 @@ const AboutPage = () => {
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-              Mahasiswa <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] font-semibold">Sistem Informasi</span> di <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] font-semibold">Politeknik Caltex Riau</span> dengan fokus pada pengembangan web modern. Passionate dalam menciptakan pengalaman digital yang menarik dan fungsional menggunakan teknologi terkini.
+              Mahasiswa <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] font-semibold">Bisnis Digital</span> di <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] font-semibold">Universitas Muhammadiyah Riau</span> dengan fokus pada pengembangan web modern dan sosial media. Passionate dalam menciptakan pengalaman digital yang menarik dan fungsional menggunakan teknologi terkini.
             </p>
 
             <EducationCard />
+
+            {/* Highlight Prestasi Utama */}
+            <div 
+              className="relative bg-gradient-to-r from-amber-500/10 via-purple-500/10 to-indigo-500/10 border border-amber-500/30 rounded-2xl p-5 backdrop-blur-md shadow-xl overflow-hidden group hover:scale-[1.02] transition-all duration-300"
+              data-aos="fade-up"
+              data-aos-duration="1600"
+            >
+              <div className="flex flex-col gap-3">
+                <div className="w-full h-52 sm:h-64 rounded-xl overflow-hidden border border-white/20 bg-slate-950/90 flex items-center justify-center p-1">
+                  <img src="/duta_umri_2025.jpg" alt="Winner Duta UMRI 2025" className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500" />
+                </div>
+                <div className="text-left">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Crown className="w-4 h-4 text-amber-400" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-amber-400">Winner Grand Final</span>
+                  </div>
+                  <h4 className="text-lg font-bold text-white">Duta Universitas Muhammadiyah Riau 2025</h4>
+                  <p className="text-xs text-gray-300 mt-1 leading-relaxed">Pemenang Pemilihan Duta UMRI 2025 – Branding Kampus, Kepemimpinan Mahasiswa & Public Relations.</p>
+                </div>
+              </div>
+            </div>
 
             {/* Enhanced Quote Section */}
             <div 
