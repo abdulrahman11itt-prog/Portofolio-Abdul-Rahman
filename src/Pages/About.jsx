@@ -50,7 +50,7 @@ const ProfileImage = memo(() => (
           <div className="absolute inset-0 bg-gradient-to-t from-purple-500/30 via-transparent to-blue-500/30 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 hidden sm:block" />
           
           <img
-            src="/saya.jpeg"
+            src={`${import.meta.env.BASE_URL}saya.jpeg`}
             alt="Profile"
             className="w-full h-full object-cover object-[center_15%] transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
             loading="lazy"
@@ -280,7 +280,7 @@ const AboutPage = () => {
             >
               <div className="flex flex-col gap-3">
                 <div className="w-full h-52 sm:h-64 rounded-xl overflow-hidden border border-white/20 bg-slate-950/90 flex items-center justify-center p-1">
-                  <img src="/duta_umri_2025.jpg" alt="Winner Duta UMRI 2025" className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500" />
+                  <img src={`${import.meta.env.BASE_URL}duta_umri_2025.jpg`} alt="Winner Duta UMRI 2025" className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500" />
                 </div>
                 <div className="text-left">
                   <div className="flex items-center gap-2 mb-1">
@@ -318,7 +318,7 @@ const AboutPage = () => {
 
             {/* Enhanced Buttons */}
             <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
-              <a href="https://drive.google.com/drive/folders/1BOm51Grsabb3zj6Xk27K-iRwI1zITcpo" className="w-full sm:w-auto">
+              <a href="https://drive.google.com/drive/folders/1PIZrhEKiDlEfg2A4aM5FdlRsxSzMpGV_" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <button 
                   data-aos="fade-up"
                   data-aos-duration="800"
